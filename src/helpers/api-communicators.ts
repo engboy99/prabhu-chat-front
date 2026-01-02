@@ -1,60 +1,47 @@
 import axios from "axios";
 
-// Use your Render backend URL from .env
 const API_URL = import.meta.env.VITE_API_URL;
 
+const api = axios.create({
+  baseURL: API_URL,
+  withCredentials: true, // ✅ SEND COOKIES
+});
+
 export const loginUser = async (email: string, password: string) => {
-  const res = await axios.post(`${API_URL}/user/login`, { email, password });
-  if (res.status != 200) {
-    throw new Error("Unable to login !!");
-  }
+  const res = await api.post("/user/login", { email, password });
   return res.data;
 };
 
-export const signupUser = async (name: string, email: string, password: string) => {
-  const res = await axios.post(`${API_URL}/user/signup`, { name, email, password });
-  if (res.status != 201) {
-    throw new Error("Unable to Signup !!");
-  }
+export const signupUser = async (
+  name: string,
+  email: string,
+  password: string
+) => {
+  const res = await api.post("/user/signup", { name, email, password });
   return res.data;
 };
 
 export const checkAuthStatus = async () => {
-  const res = await axios.get(`${API_URL}/user/auth-status`);
-  if (res.status != 200) {
-    throw new Error("Unable to Authenticate !!");
-  }
+  const res = await api.get("/user/auth-status");
   return res.data;
 };
 
 export const sendChatRequest = async (message: string) => {
-  const res = await axios.post(`${API_URL}/chat/new`, { message });
-  if (res.status !== 200) {
-    throw new Error("Unable to send chat");
-  }
+  const res = await api.post("/chat/new", { message });
   return res.data;
 };
 
 export const getUserChats = async () => {
-  const res = await axios.get(`${API_URL}/chat/all-chats`);
-  if (res.status !== 200) {
-    throw new Error("Unable to get all-chats");
-  }
+  const res = await api.get("/chat/all-chats");
   return res.data;
 };
 
 export const deleteUserChats = async () => {
-  const res = await axios.delete(`${API_URL}/chat/delete`);
-  if (res.status !== 200) {
-    throw new Error("Unable to delete chats");
-  }
+  const res = await api.delete("/chat/delete");
   return res.data;
 };
 
 export const logoutUser = async () => {
-  const res = await axios.get(`${API_URL}/user/logout`);
-  if (res.status !== 200) {
-    throw new Error("Unable to logout user");
-  }
+  const res = await api.get("/user/logout");
   return res.data;
 };
