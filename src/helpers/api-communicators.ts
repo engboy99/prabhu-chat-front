@@ -1,81 +1,60 @@
 import axios from "axios";
 
+// Use your Render backend URL from .env
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const loginUser = async (email: string, password: string) => {
-  const res = await axios.post("/user/login", { email, password });
+  const res = await axios.post(`${API_URL}/user/login`, { email, password });
   if (res.status != 200) {
     throw new Error("Unable to login !!");
   }
-  const data = await res.data;
-  return data;
+  return res.data;
 };
 
 export const signupUser = async (name: string, email: string, password: string) => {
-  const res = await axios.post("/user/signup", {name, email, password });
+  const res = await axios.post(`${API_URL}/user/signup`, { name, email, password });
   if (res.status != 201) {
     throw new Error("Unable to Signup !!");
   }
-  const data = await res.data;
-  return data;
+  return res.data;
 };
 
 export const checkAuthStatus = async () => {
-  const res = await axios.get("/user/auth-status");
+  const res = await axios.get(`${API_URL}/user/auth-status`);
   if (res.status != 200) {
     throw new Error("Unable to Authenticate !!");
   }
-  const data = await res.data;
-  return data;
+  return res.data;
 };
 
-// export const sendChatRequest = async (message: string) => {
-//   try {
-//     const res = await axios.post("/chat/new", { message });
-
-//     if (res.status === 200) {
-//       const data = res.data;
-//       return data;
-//     } else {
-//       throw new Error(`Unexpected status code: ${res.status}`);
-//     }
-//   } catch (error: any) {
-//     console.error("Error sending chat request:", error.message);
-//     throw error; // rethrow the error after logging
-//   }
-// };
-
 export const sendChatRequest = async (message: string) => {
-  const res = await axios.post("/chat/new", { message });
+  const res = await axios.post(`${API_URL}/chat/new`, { message });
   if (res.status !== 200) {
     throw new Error("Unable to send chat");
   }
-  const data = await res.data;
-  return data;
+  return res.data;
 };
 
 export const getUserChats = async () => {
-  const res = await axios.get("/chat/all-chats");
+  const res = await axios.get(`${API_URL}/chat/all-chats`);
   if (res.status !== 200) {
     throw new Error("Unable to get all-chats");
   }
-  const data = await res.data;
-  return data;
+  return res.data;
 };
 
 export const deleteUserChats = async () => {
-  const res = await axios.delete("/chat/delete");
+  const res = await axios.delete(`${API_URL}/chat/delete`);
   if (res.status !== 200) {
     throw new Error("Unable to delete chats");
   }
-  const data = await res.data;
-  return data;
+  return res.data;
 };
 
 export const logoutUser = async () => {
-    const res = await axios.get("/user/logout");
-    if (res.status !== 200) {
-      throw new Error("Unable to logout user");
-    }
-    const data = await res.data;
-    return data;
-  };
-  
+  const res = await axios.get(`${API_URL}/user/logout`);
+  if (res.status !== 200) {
+    throw new Error("Unable to logout user");
+  }
+  return res.data;
+};
